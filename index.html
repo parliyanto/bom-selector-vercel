@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>BOM Selector</title>
+  <script src="https://live.zwidgets.com/js-sdk/1.2/ZohoEmbededAppSDK.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 16px;
+      margin: 0;
+      background: #fff;
+    }
+    h3 {
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+    .desc {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 12px;
+    }
+    .item {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .item:hover {
+      background: #f7f7f7;
+    }
+    .code {
+      font-weight: bold;
+      font-size: 14px;
+    }
+    .meta {
+      font-size: 12px;
+      color: #666;
+      margin-top: 4px;
+    }
+    .empty {
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <h3>Pilih Kode BOM</h3>
+  <div class="desc">Klik salah satu Kode BOM di bawah ini.</div>
+  <div id="list"></div>
+
+  <script>
+    let widgetData = {};
+
+    function renderCandidates(candidates) {
+      const list = document.getElementById("list");
+      list.innerHTML = "";
+
+      if (!candidates || !candidates.length) {
+        list.innerHTML = '<div class="empty">Tidak ada kandidat BOM.</div>';
+        return;
+      }
+
+      candidates.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML = `
+          <div class="code">${item.kode_bom || "-"}</div>
+          <div class="meta">Kode Barang: ${item.kode_barang || "-"}</div>
+        `;
+
+        div.onclick = function () {
+          ZOHO.CRM.UI.Widget.close({
+            selectedBom: item.kode_bom || "",
+            selectedItem: item.kode_barang || "",
+            rowIndex: widgetData.rowIndex,
+            codePeriod: widgetData.codePeriod || ""
+          });
+        };
+
+        list.appendChild(div);
+      });
+    }
+
+    ZOHO.embeddedApp.on("PageLoad", function(data) {
+      widgetData = data || {};
+      console.log("Widget PageLoad data:", widgetData);
+      renderCandidates(widgetData.candidates || []);
+    });
+
+    ZOHO.embeddedApp.init();
+  </script>
+</body>
+</html>
