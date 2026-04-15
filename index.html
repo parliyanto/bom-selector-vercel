@@ -5,21 +5,9 @@
   <title>BOM Selector</title>
   <script src="https://live.zwidgets.com/js-sdk/1.2/ZohoEmbededAppSDK.min.js"></script>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      padding: 16px;
-      margin: 0;
-      background: #fff;
-    }
-    h2 {
-      margin: 0 0 8px 0;
-      font-size: 18px;
-    }
-    p {
-      margin: 0 0 16px 0;
-      color: #666;
-      font-size: 13px;
-    }
+    body { font-family: Arial, sans-serif; padding: 16px; margin: 0; background: #fff; }
+    h2 { margin: 0 0 8px 0; font-size: 18px; }
+    p { margin: 0 0 16px 0; color: #666; font-size: 13px; }
     .item {
       border: 1px solid #ddd;
       border-radius: 8px;
@@ -28,22 +16,10 @@
       cursor: pointer;
       transition: background 0.2s ease;
     }
-    .item:hover {
-      background: #f7f7f7;
-    }
-    .code {
-      font-weight: bold;
-      font-size: 14px;
-      margin-bottom: 4px;
-    }
-    .meta {
-      font-size: 12px;
-      color: #666;
-    }
-    .empty {
-      color: #999;
-      font-size: 14px;
-    }
+    .item:hover { background: #f7f7f7; }
+    .code { font-weight: bold; font-size: 14px; margin-bottom: 4px; }
+    .meta { font-size: 12px; color: #666; }
+    .empty { color: #999; }
   </style>
 </head>
 <body>
@@ -55,8 +31,6 @@
     let pageData = {};
 
     function selectBom(item) {
-      console.log("Selected item:", item);
-
       const payload = {
         selectedBom: item.kode_bom || "",
         selectedItem: item.kode_barang || "",
@@ -64,9 +38,10 @@
         codePeriod: pageData.codePeriod || ""
       };
 
-      console.log("Closing widget with payload:", payload);
+      console.log("Closing popup with payload:", payload);
 
-      ZOHO.CRM.UI.Widget.close(payload);
+      // FIX utama
+      $Client.close(payload);
     }
 
     function renderCandidates(candidates) {
@@ -78,7 +53,7 @@
         return;
       }
 
-      candidates.forEach((item, idx) => {
+      candidates.forEach((item) => {
         const div = document.createElement("div");
         div.className = "item";
 
