@@ -9,33 +9,53 @@
       box-sizing: border-box;
     }
 
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #182230;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-soft: #eaf2ff;
+      --success-soft: #ecfdf3;
+      --success-text: #027a48;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-hover: 0 14px 34px rgba(37, 99, 235, 0.14);
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 12px;
+    }
+
     body {
       margin: 0;
       padding: 20px;
       font-family: Inter, Arial, sans-serif;
-      background: #f5f7fb;
-      color: #1f2937;
+      background: linear-gradient(180deg, #f7faff 0%, #f4f7fb 100%);
+      color: var(--text);
     }
 
-    .wrapper {
+    .container {
       max-width: 100%;
     }
 
     .header {
       margin-bottom: 18px;
+      padding: 4px 2px;
     }
 
     .title {
       margin: 0;
-      font-size: 22px;
-      font-weight: 700;
-      color: #111827;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f172a;
     }
 
     .subtitle {
-      margin: 6px 0 0 0;
+      margin: 7px 0 0 0;
       font-size: 13px;
-      color: #6b7280;
+      color: var(--muted);
+      line-height: 1.5;
     }
 
     .list {
@@ -45,20 +65,30 @@
     }
 
     .card {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 16px;
-      padding: 16px;
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 18px;
       cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 5px;
+      background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+      border-radius: 0 10px 10px 0;
     }
 
     .card:hover {
       transform: translateY(-2px);
-      border-color: #3b82f6;
-      box-shadow: 0 10px 24px rgba(59, 130, 246, 0.12);
-      background: #fdfefe;
+      border-color: #bfdbfe;
+      box-shadow: var(--shadow-hover);
     }
 
     .card-top {
@@ -66,69 +96,123 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      padding-left: 8px;
+    }
+
+    .bom-wrap {
+      min-width: 0;
+    }
+
+    .bom-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
     }
 
     .bom-code {
-      font-size: 17px;
-      font-weight: 700;
-      color: #111827;
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
       line-height: 1.35;
       word-break: break-word;
+      letter-spacing: -0.01em;
     }
 
-    .badge {
+    .project-badge {
       flex-shrink: 0;
-      padding: 6px 10px;
+      max-width: 42%;
+      padding: 8px 12px;
       border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-      background: #e0ecff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #cfe0ff;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.2;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .info-grid {
+    .grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px 12px;
+      gap: 12px;
+      padding-left: 8px;
     }
 
-    .info-item {
+    .info-box {
       background: #f8fafc;
-      border: 1px solid #eef2f7;
-      border-radius: 12px;
-      padding: 10px 12px;
-      min-height: 58px;
+      border: 1px solid #edf2f7;
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      min-height: 70px;
     }
 
-    .label {
+    .info-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-size: 11px;
-      font-weight: 700;
-      color: #6b7280;
+      font-weight: 800;
+      color: #64748b;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 5px;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
     }
 
-    .value {
+    .info-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #eef4ff;
+      color: #2563eb;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .info-value {
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       color: #111827;
       line-height: 1.45;
       word-break: break-word;
     }
 
+    .footer-hint {
+      margin-top: 12px;
+      padding-left: 8px;
+      font-size: 12px;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-hint .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.10);
+    }
+
     .empty {
-      padding: 20px;
-      border-radius: 14px;
-      background: #ffffff;
-      border: 1px dashed #d1d5db;
-      color: #6b7280;
+      padding: 24px;
       text-align: center;
+      background: #fff;
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius-xl);
+      color: var(--muted);
       font-size: 14px;
+      box-shadow: var(--shadow);
     }
 
     @media (max-width: 640px) {
@@ -137,7 +221,7 @@
       }
 
       .card {
-        padding: 14px;
+        padding: 15px;
       }
 
       .card-top {
@@ -145,21 +229,25 @@
         align-items: flex-start;
       }
 
-      .info-grid {
+      .project-badge {
+        max-width: 100%;
+      }
+
+      .grid {
         grid-template-columns: 1fr;
       }
 
       .bom-code {
-        font-size: 15px;
+        font-size: 16px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="wrapper">
+  <div class="container">
     <div class="header">
       <h2 class="title">Pilih Kode BOM</h2>
-      <p class="subtitle">Pilih data BOM yang paling sesuai berdasarkan project dan tanggal BOM.</p>
+      <p class="subtitle">Pilih data BOM yang paling sesuai berdasarkan project, kode barang, dan tanggal BOM.</p>
     </div>
 
     <div id="list" class="list"></div>
@@ -171,6 +259,15 @@
     function safeValue(val) {
       if (val === null || val === undefined || val === "") return "-";
       return val;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
     }
 
     function getBomCode(item) {
@@ -234,30 +331,43 @@
       }
 
       candidates.forEach((item) => {
+        const bomCode = escapeHtml(safeValue(getBomCode(item)));
+        const itemCode = escapeHtml(safeValue(getItemCode(item)));
+        const project = escapeHtml(safeValue(getProject(item)));
+        const tglBom = escapeHtml(formatDate(safeValue(getBomDate(item))));
+
         const card = document.createElement("div");
         card.className = "card";
-
-        const bomCode = safeValue(getBomCode(item));
-        const itemCode = safeValue(getItemCode(item));
-        const project = safeValue(getProject(item));
-        const tglBom = formatDate(safeValue(getBomDate(item)));
-
         card.innerHTML = `
           <div class="card-top">
-            <div class="bom-code">${bomCode}</div>
-            <div class="badge">${project}</div>
+            <div class="bom-wrap">
+              <div class="bom-label">Kode BOM</div>
+              <div class="bom-code">${bomCode}</div>
+            </div>
+            <div class="project-badge" title="${project}">${project}</div>
           </div>
 
-          <div class="info-grid">
-            <div class="info-item">
-              <div class="label">Kode Barang</div>
-              <div class="value">${itemCode}</div>
+          <div class="grid">
+            <div class="info-box">
+              <div class="info-label">
+                <span class="info-icon">#</span>
+                Kode Barang
+              </div>
+              <div class="info-value">${itemCode}</div>
             </div>
 
-            <div class="info-item">
-              <div class="label">Tanggal BOM</div>
-              <div class="value">${tglBom}</div>
+            <div class="info-box">
+              <div class="info-label">
+                <span class="info-icon">🕒</span>
+                Tanggal BOM
+              </div>
+              <div class="info-value">${tglBom}</div>
             </div>
+          </div>
+
+          <div class="footer-hint">
+            <span class="dot"></span>
+            Klik card untuk memilih BOM ini
           </div>
         `;
 
