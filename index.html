@@ -5,42 +5,118 @@
   <title>BOM Selector</title>
   <script src="https://live.zwidgets.com/js-sdk/1.2/ZohoEmbededAppSDK.min.js"></script>
   <style>
-    body { font-family: Arial, sans-serif; padding: 16px; margin: 0; background: #fff; }
-    h2 { margin: 0 0 8px 0; font-size: 18px; }
-    p { margin: 0 0 16px 0; color: #666; font-size: 13px; }
+    body {
+      font-family: Arial, sans-serif;
+      padding: 16px;
+      margin: 0;
+      background: #fff;
+    }
+
+    h2 {
+      margin: 0 0 8px 0;
+      font-size: 18px;
+    }
+
+    p {
+      margin: 0 0 16px 0;
+      color: #666;
+      font-size: 13px;
+    }
+
     .item {
       border: 1px solid #ddd;
       border-radius: 8px;
       padding: 12px;
       margin-bottom: 10px;
       cursor: pointer;
-      transition: background 0.2s ease;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
-    .item:hover { background: #f7f7f7; }
-    .code { font-weight: bold; font-size: 14px; margin-bottom: 4px; }
-    .meta { font-size: 12px; color: #666; }
-    .empty { color: #999; }
+
+    .item:hover {
+      background: #f7f7f7;
+      border-color: #bbb;
+    }
+
+    .code {
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: #222;
+    }
+
+    .meta {
+      font-size: 12px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .meta-row {
+      margin-bottom: 2px;
+    }
+
+    .label {
+      font-weight: bold;
+      color: #444;
+    }
+
+    .empty {
+      color: #999;
+    }
   </style>
 </head>
 <body>
   <h2>Pilih Kode BOM</h2>
-  <p>Klik salah satu Kode BOM di bawah ini.</p>
+  <p>Klik salah satu data BOM di bawah ini.</p>
   <div id="list"></div>
 
   <script>
     let pageData = {};
 
+    function safeValue(val) {
+      if (val === null || val === undefined || val === "") {
+        return "-";
+      }
+      return val;
+    }
+
+    function formatDate(val) {
+      if (!val) return "-";
+
+      // contoh input: "2024-10-16 08:10:45"
+      try {
+        return val.toString();
+      } catch (e) {
+        return val;
+      }
+    }
+
+    function getBomCode(item) {
+      return item.code_bom || item.kode_bom || "-";
+    }
+
+    function getItemCode(item) {
+      return item.item_code || item.kode_barang || item.kode_item || "-";
+    }
+
+    function getProject(item) {
+      return item.project || item.project_name || item.nama_project || "-";
+    }
+
+    function getBomDate(item) {
+      return item.tgl_bom || item.bom_date || item.tanggal_bom || "-";
+    }
+
     function selectBom(item) {
       const payload = {
-        selectedBom: item.kode_bom || "",
-        selectedItem: item.kode_barang || "",
+        selectedBom: item.code_bom || item.kode_bom || "",
+        selectedItem: item.item_code || item.kode_barang || "",
+        selectedProject: item.project || "",
+        selectedTglBom: item.tgl_bom || "",
         rowIndex: pageData.rowIndex ?? null,
         codePeriod: pageData.codePeriod || ""
       };
 
       console.log("Closing popup with payload:", payload);
-
-      // FIX utama
       $Client.close(payload);
     }
 
@@ -59,11 +135,26 @@
 
         const code = document.createElement("div");
         code.className = "code";
-        code.textContent = item.kode_bom || "-";
+        code.textContent = getBomCode(item);
 
         const meta = document.createElement("div");
         meta.className = "meta";
-        meta.textContent = "Kode Barang: " + (item.kode_barang || "-");
+
+        const rowItemCode = document.createElement("div");
+        rowItemCode.className = "meta-row";
+        rowItemCode.innerHTML = '<span class="label">Kode Barang:</span> ' + safeValue(getItemCode(item));
+
+        const rowProject = document.createElement("div");
+        rowProject.className = "meta-row";
+        rowProject.innerHTML = '<span class="label">Project:</span> ' + safeValue(getProject(item));
+
+        const rowTglBom = document.createElement("div");
+        rowTglBom.className = "meta-row";
+        rowTglBom.innerHTML = '<span class="label">Tgl BOM:</span> ' + formatDate(getBomDate(item));
+
+        meta.appendChild(rowItemCode);
+        meta.appendChild(rowProject);
+        meta.appendChild(rowTglBom);
 
         div.appendChild(code);
         div.appendChild(meta);
@@ -79,6 +170,7 @@
     ZOHO.embeddedApp.on("PageLoad", function(data) {
       console.log("Widget PageLoad data:", data);
       pageData = data || {};
+      console.log("Candidates:", pageData.candidates || []);
       renderCandidates(pageData.candidates || []);
     });
 
